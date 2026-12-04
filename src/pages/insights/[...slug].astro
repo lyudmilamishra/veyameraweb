@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  const posts = await getCollection('insights', (p) => !p.data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: post.data.title, description: post.data.description, datePublished: post.data.date.toISOString(), publisher: { '@type': 'Organization', name: 'Veyamera Advisory' } };
+---
+<Base title={post.data.title} description={post.data.description} type="article">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <section class="dark"><div class="wrap"><span class="eyebrow">{post.data.category}</span><h1 style="font-size:clamp(2.2rem,5vw,3.6rem)">{post.data.title}</h1></div></section>
+  <section><div class="wrap"><article class="prose"><Content /></article>
+    <div class="btns"><a class="btn" href="/contact/">Start a Conversation</a></div></div></section>
+</Base>

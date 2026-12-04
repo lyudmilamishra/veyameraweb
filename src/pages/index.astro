@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import Geometry from '../components/Geometry.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('insights', (p) => !p.data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
+const caps = [
+  ['Technology Due Diligence', 'Independent assessments that inform investment, acquisition, and strategic decisions.'],
+  ['AI Strategy & Advisory', 'Commercially grounded decisions about where, when, and how to deploy AI.'],
+  ['Technology Strategy & Transformation', 'Aligning technology investment and capability with business objectives.'],
+  ['Executive & Strategic Advisory', 'Independent counsel for executives, investors, founders, and boards.'],
+];
+---
+<Base title="Veyamera Advisory | Independent Technology, AI & Strategic Advisory" description="Independent technology, AI, and strategic advisory for investors and business leaders navigating consequential decisions.">
+  <section class="dark hero">
+    <Geometry />
+    <div class="wrap reveal">
+      <span class="eyebrow">Veyamera Advisory</span>
+      <h1>Clarity in complexity. <em>Confidence</em> in what comes next.</h1>
+      <p class="lead">Independent technology, AI, and strategic advisory for investors and business leaders navigating consequential decisions.</p>
+      <div class="btns"><a class="btn" href="/contact/">Start a Conversation</a><a class="btn ghost" href="/services/">Explore Our Expertise</a></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div><span class="eyebrow">Our view</span><h2>Where technology, business, and capital meet.</h2></div>
+      <div>
+        <p>Technology now shapes the value of businesses and the outcomes of investments. Yet the decisions are rarely straightforward: the evidence is incomplete, the claims are persuasive, and the stakes are high.</p>
+        <p>Veyamera Advisory provides an independent perspective that combines technical depth with commercial understanding, so that decision-makers can evaluate risk and opportunity and convert capability into sustainable enterprise value.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark indigo">
+    <div class="wrap split">
+      <div><span class="eyebrow">Advisory capabilities</span><h2>Four disciplines. One independent perspective.</h2></div>
+      <ol class="items">
+        {caps.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}
+      </ol>
+    </div>
+    <div class="wrap"><div class="btns"><a class="btn ghost" href="/services/">All advisory services</a></div></div>
+  </section>
+
+  <section>
+    <div class="wrap split flip">
+      <div>
+        <span class="eyebrow">Who we serve</span><h2>For those who carry the decision.</h2>
+        <ul class="bullets">
+          <li>Private equity and venture capital investors</li>
+          <li>Corporate development and M&amp;A teams</li>
+          <li>CEOs, CTOs, CIOs, and executive teams</li>
+          <li>Boards of directors</li>
+          <li>Technology companies and founders</li>
+          <li>Organizations navigating AI and digital transformation</li>
+        </ul>
+        <a href="/who-we-serve/">How we work with each →</a>
+      </div>
+      <div>
+        <span class="eyebrow">Our approach</span><h2>Evidence over assertion.</h2>
+        <ol class="items">
+          <li><h3>Independent perspective</h3><p>No vendor ties, no implementation agenda. Our only interest is the quality of your decision.</p></li>
+          <li><h3>Technical depth, commercial understanding</h3><p>We connect what the technology does to what it means for value and risk.</p></li>
+          <li><h3>Grounded in execution</h3><p>Recommendations that account for the realities of teams, systems, and time.</p></li>
+          <li><h3>Tailored to context</h3><p>Every engagement is scoped to the decision at hand, not a template.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap">
+      <span class="eyebrow">Featured insights</span><h2>Perspectives</h2>
+      {posts.length ? posts.map((p) => (
+        <a class="post" href={`/insights/${p.id}/`}><small>{p.data.category}</small><h3>{p.data.title}</h3><p>{p.data.description}</p></a>
+      )) : <p>Insights will appear here once published.</p>}
+      <div class="btns"><a class="btn ghost" href="/insights/">All insights</a></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Begin with a confidential conversation.</h2>
+      <p>An introductory discussion carries no obligation and is held in strict confidence.</p>
+      <div class="btns"><a class="btn" href="/contact/">Start a Conversation</a></div>
+    </div>
+  </section>
+</Base>

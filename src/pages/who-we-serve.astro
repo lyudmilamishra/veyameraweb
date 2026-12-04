@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+const groups = [
+  ['Private equity & investors', 'Pre-deal technology diligence, AI capability assessment, and post-acquisition value creation plans for PE, VC, and corporate development teams who need an independent view before committing capital.'],
+  ['Corporate leadership & boards', 'Independent briefings and second opinions for CEOs, CTOs, CIOs, and directors facing significant technology, AI, or transformation decisions.'],
+  ['Technology businesses', 'Candid, investor-grade perspective for founders preparing for investment, acquisition, or scale: where the technology is strong and where it will be tested.'],
+  ['Organizations undergoing transformation', 'Strategy, prioritization, and operating-model guidance for organizations adopting AI or modernizing their technology foundations.'],
+];
+---
+<Base title="Who We Serve" description="Veyamera Advisory serves investors, corporate leaders, boards, technology businesses, and organizations in transformation.">
+  <section class="dark"><div class="wrap"><span class="eyebrow">Who we serve</span><h1>Advisory for those who carry the decision.</h1></div></section>
+  <section><div class="wrap"><ol class="items">
+    {groups.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}
+  </ol>
+  <div class="btns"><a class="btn" href="/contact/">Start a Conversation</a></div></div></section>
+</Base>

@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('insights', (p) => !p.data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<Base title="Insights" description="Perspectives, research, and frameworks on technology, AI, investment, and enterprise value creation.">
+  <section class="dark"><div class="wrap"><span class="eyebrow">Insights</span><h1>Perspectives &amp; frameworks.</h1>
+    <p>Thinking on technology, AI, investment, and enterprise value creation.</p></div></section>
+  <section><div class="wrap">
+    {posts.length ? posts.map((p) => (
+      <a class="post" href={`/insights/${p.id}/`}><small>{p.data.category} · <time datetime={p.data.date.toISOString()}>{p.data.date.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })}</time></small>
+        <h3>{p.data.title}</h3><p>{p.data.description}</p></a>
+    )) : <p>No articles published yet.</p>}
+  </div></section>
+</Base>

@@ -1,0 +1,33 @@
+---
+const nav = [
+  ['/about/', 'About'],
+  ['/services/', 'Advisory Services'],
+  ['/who-we-serve/', 'Who We Serve'],
+  ['/insights/', 'Insights'],
+];
+const path = Astro.url.pathname;
+---
+<header class="site">
+  <div class="wrap bar">
+    <a href="/" class="brand">Veyamera <span>Advisory</span></a>
+    <nav aria-label="Primary">
+      <ul>
+        {nav.map(([href, label]) => (
+          <li><a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a></li>
+        ))}
+        <li><a href="/contact/" class="cta">Start a Conversation</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<style>
+  header.site { background: var(--midnight-indigo); color: var(--pearl-ivory); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 2rem; padding-top: 1.1rem; padding-bottom: 1.1rem; }
+  .brand { font-family: var(--serif); font-size: 1.6rem; text-decoration: none; letter-spacing: .02em; }
+  .brand span { color: var(--champagne-gold); font-style: italic; }
+  ul { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem 1.8rem; margin: 0; padding: 0; align-items: center; }
+  a { text-decoration: none; font-size: .9rem; letter-spacing: .04em; padding: .4rem 0; }
+  nav a:hover, nav a[aria-current] { color: var(--champagne-gold); }
+  .cta { border: 1px solid var(--champagne-gold); padding: .5rem 1rem; color: var(--champagne-gold); }
+  .cta:hover { background: var(--champagne-gold); color: var(--midnight-indigo) !important; }
+</style>

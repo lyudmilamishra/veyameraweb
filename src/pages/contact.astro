@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+// Set PUBLIC_FORM_ENDPOINT (e.g. Formspree/Netlify/serverless URL) in .env
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+---
+<Base title="Contact" description="Request a confidential introductory conversation with Veyamera Advisory.">
+  <section class="dark"><div class="wrap"><span class="eyebrow">Contact</span><h1>A confidential first conversation.</h1>
+    <p>Tell us briefly about the decision you are facing. Introductions are confidential and carry no obligation.</p></div></section>
+  <section><div class="wrap">
+    <form method="post" action={endpoint || undefined}>
+      <div class="hp" aria-hidden="true"><label>Leave blank<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+      <div><label for="name">Name</label><input id="name" name="name" required autocomplete="name" /></div>
+      <div><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email" /></div>
+      <div><label for="org">Organization (optional)</label><input id="org" name="organization" autocomplete="organization" /></div>
+      <div><label for="interest">Area of interest</label>
+        <select id="interest" name="interest"><option>Technology Due Diligence</option><option>AI Strategy &amp; Advisory</option><option>Technology Strategy &amp; Transformation</option><option>Executive &amp; Strategic Advisory</option><option>Not sure yet</option></select></div>
+      <div><label for="msg">How can we help?</label><textarea id="msg" name="message" rows="5" required></textarea></div>
+      <p style="font-size:.9rem">Your details are used only to respond to your enquiry. See our <a href="/privacy/">privacy notice</a>.</p>
+      <div><button class="btn" type="submit">Send Enquiry</button></div>
+    </form>
+    {!endpoint && <p class="placeholder" style="margin-top:2rem"><strong>Setup required:</strong> set <code>PUBLIC_FORM_ENDPOINT</code> to a form backend, and add a verified contact email.</p>}
+  </div></section>
+</Base>
