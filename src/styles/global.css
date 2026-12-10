@@ -71,9 +71,10 @@ section:last-child { border-bottom: none; }
 @media (min-width: 768px) { .items li { padding: 2.2rem 0 2.2rem 4rem; } }
 .items li::before { content: counter(n, decimal-leading-zero); position: absolute; left: 0; top: 2.2rem; font-family: var(--sans); color: var(--color-accent-secondary); font-size: 1rem; font-weight: 600; }
 .items h3 { font-size: 1.3rem; margin-bottom: .4em; }
-.items p { margin: 0; }
-.bullets { padding-left: 1.1rem; } .bullets li { margin-bottom: .4rem; }
-.placeholder { border-left: 2px solid var(--champagne-gold); padding: .6rem 1rem; background: rgba(197,166,109,.12); font-size: .95rem; }
+.items p { margin: 0.3rem 0 0; color: rgba(23,30,48,0.75); font-size: 0.95rem; }
+.bullets { padding-left: 1.2rem; }
+.bullets li { margin-bottom: .6rem; color: rgba(23,30,48,0.8); font-size: 0.95rem; }
+.placeholder { border-left: 2px solid var(--champagne-gold); padding: .8rem 1.2rem; background: rgba(197,166,109,.06); font-size: .95rem; color: rgba(23,30,48,0.7); }
 .geo { position: absolute; right: -80px; top: 50%; transform: translateY(-50%); width: min(620px, 70vw); opacity: .5; pointer-events: none; }
 @media (max-width: 1024px) { .geo { right: -120px; width: min(500px, 60vw); } }
 @media (max-width: 768px) { .geo { right: -150px; width: min(400px, 55vw); } }
@@ -83,13 +84,14 @@ section:last-child { border-bottom: none; }
 .hero h1 { max-width: 16ch; color: var(--text-light); font-size: clamp(2.2rem, 6vw, 4rem); }
 .hero h1 em { color: var(--champagne-gold); font-style: italic; }
 .hero p.lead { font-size: 1.15rem; max-width: 55ch; line-height: 1.8; color: rgba(23,30,48,0.8); }
-.service { padding: 1.5rem 0; border-top: 1px solid rgba(23,30,48,.18); }
-@media (min-width: 768px) { .service { padding: 3rem 0; } }
-.service dl { display: grid; gap: 1.5rem; margin: 2rem 0 0; }
+.service { padding: 1.8rem 0; border-top: 1px solid #f0f0f0; }
+@media (min-width: 768px) { .service { padding: 2.5rem 0; } }
+.service h2 { font-size: 1.5rem; margin-top: 0; margin-bottom: 0.8rem; }
+.service dl { display: grid; gap: 2rem; margin: 1.5rem 0 0; }
 @media (min-width: 480px) { .service dl { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 760px) { .service dl { grid-template-columns: repeat(3, 1fr); } }
-.service dt { font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; color: var(--color-accent-secondary); font-weight: 600; margin-bottom: .5rem; }
-.service dd { margin: 0; font-size: .98rem; }
+.service dt { font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; color: var(--color-accent-secondary); font-weight: 700; margin-bottom: .8rem; }
+.service dd { margin: 0; font-size: .95rem; color: rgba(23,30,48,0.8); }
 
 /* Card Components */
 .card-grid { display: grid; gap: 2rem; grid-template-columns: 1fr; }
@@ -108,8 +110,9 @@ section:last-child { border-bottom: none; }
 .post small { color: var(--color-accent-secondary); letter-spacing: .14em; text-transform: uppercase; font-size: .75rem; font-weight: 600; }
 .post p { margin: 0.5rem 0 0; font-size: 0.95rem; color: rgba(23,30,48,0.7); }
 form { display: grid; gap: 1.3rem; max-width: 620px; }
-label { font-size: .85rem; font-weight: 600; letter-spacing: .04em; display: block; margin-bottom: .35rem; }
-input, select, textarea { width: 100%; font: inherit; padding: .8rem .9rem; border: 1px solid var(--text-light); background: #fff; color: var(--text-light); border-radius: 0; }
+label { font-size: .85rem; font-weight: 700; letter-spacing: .04em; display: block; margin-bottom: .5rem; color: var(--text-light); }
+input, select, textarea { width: 100%; font: inherit; padding: .95rem 1rem; border: 1px solid #e5e5e5; background: #ffffff; color: var(--text-light); border-radius: 2px; transition: border-color .2s; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--champagne-gold); box-shadow: 0 0 0 3px rgba(197,166,109,0.1); }
 .hp { position: absolute; left: -9999px; }
 .prose { max-width: 70ch; } .prose h2 { font-size: 2rem; margin-top: 2em; }
 @media (prefers-reduced-motion: no-preference) {

@@ -28,9 +28,9 @@ const path = Astro.url.pathname;
   </div>
 </header>
 <style>
-  header.site { background: var(--midnight-indigo); color: var(--pearl-ivory); }
-  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 2rem; padding-top: 1.1rem; padding-bottom: 1.1rem; }
-  .brand { font-family: var(--serif); font-size: 1.6rem; text-decoration: none; letter-spacing: .02em; }
+  header.site { background: var(--sovereign-petrol); color: var(--pearl-ivory); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 2rem; padding-top: 1.2rem; padding-bottom: 1.2rem; }
+  .brand { font-family: var(--sans); font-size: 1.5rem; text-decoration: none; letter-spacing: .02em; font-weight: 700; }
   .brand .veyamera { color: var(--champagne-gold); }
   .brand .advisory { color: var(--pearl-ivory); }
 
@@ -45,10 +45,10 @@ const path = Astro.url.pathname;
 
   .nav-menu { width: 100%; order: 3; }
   .nav-menu ul { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem 1.8rem; margin: 0; padding: 0; align-items: center; }
-  .nav-menu a { text-decoration: none; font-size: .9rem; letter-spacing: .04em; padding: .6rem 0; display: block; min-height: 44px; display: flex; align-items: center; }
+  .nav-menu a { text-decoration: none; font-size: .9rem; letter-spacing: .04em; padding: .6rem 0; display: block; min-height: 44px; display: flex; align-items: center; font-weight: 500; }
   .nav-menu a:hover, .nav-menu a[aria-current] { color: var(--champagne-gold); }
-  .cta { border: 1px solid var(--champagne-gold); padding: .5rem 1rem; color: var(--champagne-gold); min-height: 44px; display: flex; align-items: center; }
-  .cta:hover { background: var(--champagne-gold); color: var(--midnight-indigo) !important; }
+  .cta { border: 1px solid var(--champagne-gold); padding: .5rem 1rem; color: var(--champagne-gold); min-height: 44px; display: flex; align-items: center; font-weight: 600; }
+  .cta:hover { background: var(--champagne-gold); color: var(--sovereign-petrol) !important; }
 
   @media (max-width: 767px) {
     .menu-toggle { display: flex; order: 2; }

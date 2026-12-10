@@ -1,20 +1,26 @@
 <footer>
   <div class="wrap">
     <p class="brand"><span class="veyamera">Veyamera</span> <span class="advisory">Advisory</span></p>
-    <p>Independent technology, AI, and strategic advisory.</p>
+    <p class="tagline">Independent technology, AI, and strategic advisory.</p>
     <nav aria-label="Footer">
-      <a href="/about/">About</a> <a href="/services/">Advisory Services</a> <a href="/who-we-serve/">Who We Serve</a>
-      <a href="/insights/">Insights</a> <a href="/contact/">Contact</a> <a href="/privacy/">Privacy</a>
+      <a href="/about/">About</a>
+      <a href="/services/">Advisory Services</a>
+      <a href="/who-we-serve/">Who We Serve</a>
+      <a href="/insights/">Insights</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy/">Privacy</a>
     </nav>
     <small>© {new Date().getFullYear()} Veyamera Advisory. All rights reserved.</small>
   </div>
 </footer>
 <style>
-  footer { background: var(--bg-deep-dark); color: var(--lunar-platinum); padding: 4rem 0 3rem; }
-  .brand { font-family: var(--serif); font-size: 1.8rem; color: var(--pearl-ivory); margin: 0 0 .3rem; }
+  footer { background: var(--sovereign-petrol); color: var(--pearl-ivory); padding: 4.5rem 0 3.5rem; }
+  .brand { font-family: var(--sans); font-size: 1.5rem; color: var(--pearl-ivory); margin: 0 0 .5rem; font-weight: 700; }
   .brand .veyamera { color: var(--champagne-gold); }
   .brand .advisory { color: var(--pearl-ivory); }
-  nav { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; margin: 1.5rem 0 2rem; }
-  a { text-decoration: none; font-size: .9rem; } a:hover { color: var(--champagne-gold); }
-  small { opacity: .8; }
+  .tagline { font-size: 0.95rem; color: rgba(247, 245, 239, 0.8); margin-bottom: 1.8rem; }
+  nav { display: flex; flex-wrap: wrap; gap: .8rem 1.8rem; margin: 2rem 0 2.5rem; }
+  a { text-decoration: none; font-size: .9rem; font-weight: 500; transition: color .2s; }
+  a:hover { color: var(--champagne-gold); }
+  small { opacity: .75; font-size: .85rem; }
 </style>
