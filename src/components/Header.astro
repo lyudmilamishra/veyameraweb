@@ -10,7 +10,14 @@ const path = Astro.url.pathname;
 <header class="site">
   <div class="wrap bar">
     <a href="/" class="brand">Veyamera <span>Advisory</span></a>
-    <nav aria-label="Primary">
+    <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav">
+      <span class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+    <nav aria-label="Primary" id="primary-nav" class="nav-menu">
       <ul>
         {nav.map(([href, label]) => (
           <li><a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a></li>
@@ -25,9 +32,51 @@ const path = Astro.url.pathname;
   .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 2rem; padding-top: 1.1rem; padding-bottom: 1.1rem; }
   .brand { font-family: var(--serif); font-size: 1.6rem; text-decoration: none; letter-spacing: .02em; }
   .brand span { color: var(--champagne-gold); font-style: italic; }
-  ul { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem 1.8rem; margin: 0; padding: 0; align-items: center; }
-  a { text-decoration: none; font-size: .9rem; letter-spacing: .04em; padding: .4rem 0; }
-  nav a:hover, nav a[aria-current] { color: var(--champagne-gold); }
-  .cta { border: 1px solid var(--champagne-gold); padding: .5rem 1rem; color: var(--champagne-gold); }
+
+  .menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: .5rem; color: var(--pearl-ivory); }
+  .menu-toggle:focus-visible { outline: 3px solid var(--champagne-gold); outline-offset: 3px; }
+  .hamburger { display: flex; flex-direction: column; gap: .35rem; width: 24px; height: 20px; justify-content: center; }
+  .hamburger span { display: block; height: 2px; background: currentColor; transition: all .3s ease; }
+
+  .menu-toggle[aria-expanded="true"] .hamburger span:nth-child(1) { transform: rotate(45deg) translate(8px, 8px); }
+  .menu-toggle[aria-expanded="true"] .hamburger span:nth-child(2) { opacity: 0; }
+  .menu-toggle[aria-expanded="true"] .hamburger span:nth-child(3) { transform: rotate(-45deg) translate(7px, -7px); }
+
+  .nav-menu { width: 100%; order: 3; }
+  .nav-menu ul { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem 1.8rem; margin: 0; padding: 0; align-items: center; }
+  .nav-menu a { text-decoration: none; font-size: .9rem; letter-spacing: .04em; padding: .6rem 0; display: block; min-height: 44px; display: flex; align-items: center; }
+  .nav-menu a:hover, .nav-menu a[aria-current] { color: var(--champagne-gold); }
+  .cta { border: 1px solid var(--champagne-gold); padding: .5rem 1rem; color: var(--champagne-gold); min-height: 44px; display: flex; align-items: center; }
   .cta:hover { background: var(--champagne-gold); color: var(--midnight-indigo) !important; }
+
+  @media (max-width: 767px) {
+    .menu-toggle { display: flex; order: 2; }
+    .nav-menu { max-height: 0; overflow: hidden; transition: max-height .3s ease; }
+    .nav-menu.open { max-height: 500px; }
+    .nav-menu ul { flex-direction: column; gap: 0; width: 100%; }
+    .nav-menu li { border-bottom: 1px solid rgba(197, 166, 109, .15); }
+    .nav-menu li:last-child { border-bottom: none; }
+    .nav-menu a { padding: .9rem 0; }
+  }
 </style>
+
+<script>
+  const menuToggle = document.querySelector('.menu-toggle');
+  const navMenu = document.querySelector('.nav-menu');
+
+  if (menuToggle && navMenu) {
+    menuToggle.addEventListener('click', () => {
+      const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', !isOpen);
+      navMenu.classList.toggle('open');
+    });
+
+    // Close menu when clicking on a link
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        menuToggle.setAttribute('aria-expanded', 'false');
+        navMenu.classList.remove('open');
+      });
+    });
+  }
+</script>
