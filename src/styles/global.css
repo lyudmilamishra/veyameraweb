@@ -49,7 +49,7 @@ a { color: inherit; text-underline-offset: .3em; }
 em { font-style: italic; }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 2rem; }
 @media (max-width: 768px) { .wrap { padding: 0 1.5rem; } }
-section { padding: clamp(3.5rem, 10vw, 8rem) 0; background: #ffffff; color: var(--text-light); border-bottom: 1px solid #f0f0f0; }
+section { padding: clamp(2rem, 2vw, 4rem) 0; background: #ffffff; color: var(--text-light); border-bottom: 1px solid #f0f0f0; }
 section:last-child { border-bottom: none; }
 .eyebrow { font-size: .8rem; letter-spacing: .25em; text-transform: uppercase; color: var(--color-accent-secondary); margin-bottom: 1.2rem; display: block; font-weight: 700; }
 .rule { width: 80px; height: 2px; background: var(--champagne-gold); border: 0; margin: 0 0 2.5rem; }
@@ -78,7 +78,7 @@ section:last-child { border-bottom: none; }
 @media (max-width: 1024px) { .geo { right: -120px; width: min(500px, 60vw); } }
 @media (max-width: 768px) { .geo { right: -150px; width: min(400px, 55vw); } }
 @media (max-width: 480px) { .geo { right: -180px; width: min(300px, 50vw); } }
-.hero { position: relative; overflow: hidden; padding: clamp(5rem, 14vw, 10.5rem) 0; background: #ffffff; color: var(--text-light); border-bottom: 1px solid #f0f0f0; }
+.hero { position: relative; overflow: hidden; padding: clamp(2rem, 5vw, 4rem) 0; background: #ffffff; color: var(--text-light); border-bottom: 1px solid #f0f0f0; }
 .hero .wrap { position: relative; }
 .hero h1 { max-width: 16ch; color: var(--text-light); font-size: clamp(2.2rem, 6vw, 4rem); }
 .hero h1 em { color: var(--champagne-gold); font-style: italic; }
