@@ -28,7 +28,14 @@ const path = Astro.url.pathname;
   </div>
 </header>
 <style>
-  header.site { background: var(--sovereign-petrol); color: var(--pearl-ivory); }
+  header.site {
+    background: var(--sovereign-petrol);
+    color: var(--pearl-ivory);
+    transition: background-color .4s ease;
+  }
+  header.site:hover {
+    background: var(--midnight-indigo);
+  }
   .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 2rem; padding-top: 1.2rem; padding-bottom: 1.2rem; }
   .brand { font-family: var(--sans); font-size: 1.5rem; text-decoration: none; letter-spacing: .02em; font-weight: 700; }
   .brand .veyamera { color: var(--champagne-gold); }
@@ -45,10 +52,11 @@ const path = Astro.url.pathname;
 
   .nav-menu { width: 100%; order: 3; }
   .nav-menu ul { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem 1.8rem; margin: 0; padding: 0; align-items: center; }
-  .nav-menu a { text-decoration: none; font-size: .9rem; letter-spacing: .04em; padding: .6rem 0; display: block; min-height: 44px; display: flex; align-items: center; font-weight: 500; }
+  .nav-menu a { text-decoration: none; font-size: .9rem; letter-spacing: .04em; padding: .6rem 0; display: block; min-height: 44px; display: flex; align-items: center; font-weight: 500; transition: color .2s ease; }
   .nav-menu a:hover, .nav-menu a[aria-current] { color: var(--champagne-gold); }
-  .cta { border: 1px solid var(--champagne-gold); padding: .5rem 1rem; color: var(--champagne-gold); min-height: 44px; display: flex; align-items: center; font-weight: 600; }
+  .cta { border: 1px solid var(--champagne-gold); padding: .5rem 1rem; color: var(--champagne-gold); min-height: 44px; display: flex; align-items: center; font-weight: 600; transition: all .2s ease; }
   .cta:hover { background: var(--champagne-gold); color: var(--sovereign-petrol) !important; }
+  header.site:hover .cta:hover { color: var(--midnight-indigo) !important; }
 
   @media (max-width: 767px) {
     .menu-toggle { display: flex; order: 2; }
