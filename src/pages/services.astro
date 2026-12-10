@@ -1,38 +1,57 @@
 ---
 import Base from '../layouts/Base.astro';
 const services = [
-  { id: 'due-diligence', name: 'Technology Due Diligence', intro: 'Independent technology assessments supporting investment, acquisition, and strategic decisions.',
+  { id: 'due-diligence', name: 'Technology Due Diligence', icon: '🔍', intro: 'Independent technology assessments supporting investment, acquisition, and strategic decisions.',
     challenges: ['Is the technology what the seller says it is?', 'What will it cost to scale, secure, or fix?', 'Where is value hiding after the deal closes?'],
     scope: ['Architecture and scalability', 'Engineering capability and organizational maturity', 'Technical debt and operational risk', 'Cybersecurity and resilience', 'Product and technology roadmaps', 'AI capabilities and maturity', 'Technology investment requirements', 'Post-acquisition value creation'],
     outcomes: 'A clear, evidence-based view of risk, required investment, and opportunity, framed for the investment decision and the first 100 days.' },
-  { id: 'ai-strategy', name: 'AI Strategy & Advisory', intro: 'Helping organizations make informed, commercially grounded decisions about artificial intelligence.',
+  { id: 'ai-strategy', name: 'AI Strategy & Advisory', icon: '⚡', intro: 'Helping organizations make informed, commercially grounded decisions about artificial intelligence.',
     challenges: ['Where will AI create real value, and where will it not?', 'How do we govern risk without stalling progress?', 'Which vendors and approaches merit investment?'],
     scope: ['Readiness and maturity assessments', 'Enterprise AI strategy', 'Opportunity identification and prioritization', 'Generative and agentic AI', 'Governance and risk management', 'AI operating models', 'Technology and vendor evaluation', 'AI-enabled business transformation'],
     outcomes: 'A prioritized, defensible AI agenda tied to business outcomes, with governance and operating model to support it.' },
-  { id: 'technology-strategy', name: 'Technology Strategy & Transformation', intro: 'Aligning technology investments and capabilities with strategic business objectives.',
+  { id: 'technology-strategy', name: 'Technology Strategy & Transformation', icon: '🗺️', intro: 'Aligning technology investments and capabilities with strategic business objectives.',
     challenges: ['Does our technology agenda serve our strategy?', 'Which investments should come first?', 'Why is delivery slower than ambition?'],
     scope: ['Technology strategy and roadmaps', 'Digital transformation', 'Technology operating models', 'Architecture and platform modernization', 'Investment prioritization', 'Engineering and product effectiveness', 'Technology-enabled value creation'],
     outcomes: 'A coherent roadmap and operating model that links technology spend to measurable enterprise value.' },
-  { id: 'executive-advisory', name: 'Executive & Strategic Advisory', intro: 'Independent perspectives for executives, investors, founders, and boards navigating complex technology and business decisions.',
+  { id: 'executive-advisory', name: 'Executive & Strategic Advisory', icon: '💼', intro: 'Independent perspectives for executives, investors, founders, and boards navigating complex technology and business decisions.',
     challenges: ['I need a trusted second opinion.', 'The board needs to understand a technology risk or bet.', 'I want a sounding board outside the organization.'],
     scope: ['Board and executive briefings', 'Independent review of major decisions', 'Founder and investor advisory', 'Ongoing strategic counsel'],
     outcomes: 'Greater clarity, better-tested decisions, and confidence in the path chosen.' },
 ];
 ---
 <Base title="Advisory Services" description="Technology due diligence, AI strategy, technology transformation, and executive advisory: independent counsel for high-stakes decisions.">
-  <section class="dark"><div class="wrap"><span class="eyebrow">Advisory services</span><h1>Counsel for consequential decisions.</h1>
-    <p>Four disciplines, each designed to create value by improving the quality of a decision: what is known, what is risked, and what to do next.</p></div></section>
+  <section class="dark hero"><div class="wrap"><span class="eyebrow">Advisory services</span><h1>Counsel for consequential decisions.</h1>
+    <p class="lead">Four disciplines, each designed to create value by improving the quality of a decision: what is known, what is risked, and what to do next.</p></div></section>
+
   <section><div class="wrap">
+    <div class="card-grid">
+      {services.map((s) => (
+        <div class="card" id={s.id}>
+          <div class="card-icon">{s.icon}</div>
+          <h3>{s.name}</h3>
+          <p>{s.intro}</p>
+          <a href={`#${s.id}-details`} class="btn" style="margin-top: auto;">Learn more</a>
+        </div>
+      ))}
+    </div>
+  </div></section>
+
+  <section class="dark indigo"><div class="wrap">
     {services.map((s) => (
-      <article class="service" id={s.id}>
-        <div class="split"><div><h2>{s.name}</h2></div><div><p>{s.intro}</p>
-          <dl><div><dt>Challenges addressed</dt><dd><ul class="bullets">{s.challenges.map((c) => <li>{c}</li>)}</ul></dd></div>
-          <div><dt>Scope</dt><dd><ul class="bullets">{s.scope.map((c) => <li>{c}</li>)}</ul></dd></div>
-          <div><dt>Expected outcomes</dt><dd>{s.outcomes}</dd></div></dl></div></div>
+      <article class="service" id={`${s.id}-details`}>
+        <div><h2>{s.name}</h2>
+        <p>{s.intro}</p>
+        <dl><div><dt>Challenges addressed</dt><dd><ul class="bullets">{s.challenges.map((c) => <li>{c}</li>)}</ul></dd></div>
+        <div><dt>Scope</dt><dd><ul class="bullets">{s.scope.map((c) => <li>{c}</li>)}</ul></dd></div>
+        <div><dt>Expected outcomes</dt><dd>{s.outcomes}</dd></div></dl></div>
       </article>
     ))}
-    <h2>How we create value</h2>
-    <p>By pairing independent, evidence-based analysis with an understanding of commercial and execution realities, we help clients avoid costly mistakes, find overlooked opportunity, and invest where it counts. Engagements are scoped to the client's context.</p>
+
+    <div style="margin-top: 4rem; padding-top: 3rem; border-top: 1px solid rgba(247,245,239,.2);">
+      <h2>How we create value</h2>
+      <p>By pairing independent, evidence-based analysis with an understanding of commercial and execution realities, we help clients avoid costly mistakes, find overlooked opportunity, and invest where it counts. Engagements are scoped to the client's context.</p>
+    </div>
   </div></section>
-  <section class="dark indigo"><div class="wrap"><h2>Not sure which fits?</h2><p>Start with a confidential conversation.</p><div class="btns"><a class="btn" href="/contact/">Start a Conversation</a></div></div></section>
+
+  <section><div class="wrap"><h2>Not sure which fits?</h2><p>Start with a confidential conversation.</p><div class="btns"><a class="btn" href="/contact/">Start a Conversation</a></div></div></section>
 </Base>
