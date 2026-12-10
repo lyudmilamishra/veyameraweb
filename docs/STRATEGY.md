@@ -2,9 +2,10 @@
 
 ## 1. Positioning & messaging
 - **Position:** The independent advisor bridging technology, business, and capital.
-- **Promise:** Clarity in complexity. Confidence in what comes next.
+- **Promise:** Bringing clarity to complexity, depth to decisions, and deliberate precision to transformation.
 - **Pillars:** independent perspective · technical depth + commercial understanding · evidence-based analysis · grounded in execution · tailored engagements · long-term enterprise value.
 - **Not:** an IT outsourcer, dev agency, or generic AI consultancy.
+- **Primary headline:** Vision Woven into Value
 - **Alternative headlines (to test):**
   - "The independent view on technology, AI, and value."
   - "Technology decisions, examined without an agenda."
