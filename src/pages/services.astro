@@ -20,7 +20,7 @@ const services = [
 ];
 ---
 <Base title="Advisory Services" description="Technology due diligence, AI strategy, technology transformation, and executive advisory: independent counsel for high-stakes decisions.">
-  <section class="dark hero"><div class="wrap"><span class="eyebrow">Advisory services</span><h1>Counsel for consequential decisions.</h1>
+  <section class="hero"><div class="wrap"><span class="eyebrow">Advisory services</span><h1>Counsel for consequential decisions.</h1>
     <p class="lead">Four disciplines, each designed to create value by improving the quality of a decision: what is known, what is risked, and what to do next.</p></div></section>
 
   <section><div class="wrap">
@@ -30,13 +30,13 @@ const services = [
           <div class="card-icon">{s.icon}</div>
           <h3>{s.name}</h3>
           <p>{s.intro}</p>
-          <a href={`#${s.id}-details`} class="btn" style="margin-top: auto;">Learn more</a>
+          <a href={`#${s.id}-details`} class="btn">Learn more</a>
         </div>
       ))}
     </div>
   </div></section>
 
-  <section class="dark indigo"><div class="wrap">
+  <section><div class="wrap">
     {services.map((s) => (
       <article class="service" id={`${s.id}-details`}>
         <div><h2>{s.name}</h2>
@@ -47,7 +47,7 @@ const services = [
       </article>
     ))}
 
-    <div style="margin-top: 4rem; padding-top: 3rem; border-top: 1px solid rgba(247,245,239,.2);">
+    <div style="margin-top: 4rem; padding-top: 3rem; border-top: 1px solid #f0f0f0;">
       <h2>How we create value</h2>
       <p>By pairing independent, evidence-based analysis with an understanding of commercial and execution realities, we help clients avoid costly mistakes, find overlooked opportunity, and invest where it counts. Engagements are scoped to the client's context.</p>
     </div>
