@@ -9,7 +9,7 @@ const path = Astro.url.pathname;
 ---
 <header class="site">
   <div class="wrap bar">
-    <a href="/" class="brand">Veyamera <span>Advisory</span></a>
+    <a href="/" class="brand"><span class="veyamera">Veyamera</span> <span class="advisory">Advisory</span></a>
     <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav">
       <span class="hamburger">
         <span></span>
@@ -31,7 +31,8 @@ const path = Astro.url.pathname;
   header.site { background: var(--midnight-indigo); color: var(--pearl-ivory); }
   .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 2rem; padding-top: 1.1rem; padding-bottom: 1.1rem; }
   .brand { font-family: var(--serif); font-size: 1.6rem; text-decoration: none; letter-spacing: .02em; }
-  .brand span { color: var(--champagne-gold); font-style: italic; }
+  .brand .veyamera { color: var(--champagne-gold); }
+  .brand .advisory { color: var(--pearl-ivory); }
 
   .menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: .5rem; color: var(--pearl-ivory); }
   .menu-toggle:focus-visible { outline: 3px solid var(--champagne-gold); outline-offset: 3px; }
