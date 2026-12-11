@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Geometry from '../components/Geometry.astro';
+import Hexagons from '../components/Hexagons.astro';
 import { getCollection } from 'astro:content';
 const posts = (await getCollection('insights', (p) => !p.data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
@@ -15,55 +16,57 @@ const caps = [
   <section class="hero">
     <Geometry />
     <div class="wrap reveal">
-      <span class="eyebrow">Veyamera Advisory</span>
-      <h1>Clarity in complexity. <em>Confidence</em> in what comes next.</h1>
-      <p class="lead">Independent technology, AI, and strategic advisory for investors and business leaders navigating consequential decisions.</p>
-      <div class="btns"><a class="btn" href="/contact/">Start a Conversation</a><a class="btn ghost" href="/services/">Explore Our Expertise</a></div>
+      <h1>Vision woven into value!</h1>
+      <p class="lead">Running clarity to complexity, depth to decisions, and deliberate precision to transformation</p>
+      <p class="lead-sub">Information Technology advisory solutions</p>
+      <div class="btns"><a class="btn" href="/contact/">Start a Conversation</a></div>
     </div>
   </section>
 
   <section>
-    <div class="wrap split">
-      <div><span class="eyebrow">Our view</span><h2>Where technology, business, and capital meet.</h2></div>
-      <div>
+    <div class="wrap section-two-col">
+      <div class="section-left">
+        <span class="eyebrow">Our name</span>
+        <h2>What does Veyamera mean?</h2>
+      </div>
+      <div class="section-right">
         <p>Technology now shapes the value of businesses and the outcomes of investments. Yet the decisions are rarely straightforward: the evidence is incomplete, the claims are persuasive, and the stakes are high.</p>
         <p>Veyamera Advisory provides an independent perspective that combines technical depth with commercial understanding, so that decision-makers can evaluate risk and opportunity and convert capability into sustainable enterprise value.</p>
+        <p>Running clarity to complexity, depth to decisions, and deliberate precision to transformation</p>
       </div>
     </div>
   </section>
 
-  <section >
-    <div class="wrap split">
-      <div><span class="eyebrow">Advisory capabilities</span><h2>Four disciplines. One independent perspective.</h2></div>
-      <ol class="items">
-        {caps.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}
-      </ol>
+  <section class="light">
+    <div class="wrap">
+      <Hexagons />
     </div>
-    <div class="wrap"><div class="btns"><a class="btn ghost" href="/services/">All advisory services</a></div></div>
   </section>
 
   <section>
-    <div class="wrap split flip">
-      <div>
-        <span class="eyebrow">Who we serve</span><h2>For those who carry the decision.</h2>
-        <ul class="bullets">
-          <li>Private equity and venture capital investors</li>
-          <li>Corporate development and M&amp;A teams</li>
-          <li>CEOs, CTOs, CIOs, and executive teams</li>
-          <li>Boards of directors</li>
-          <li>Technology companies and founders</li>
-          <li>Organizations navigating AI and digital transformation</li>
-        </ul>
-        <a href="/who-we-serve/">How we work with each →</a>
+    <div class="wrap section-two-col">
+      <div class="section-left">
+        <span class="eyebrow">Services</span>
+        <h2>Four disciplines.</h2>
       </div>
-      <div>
-        <span class="eyebrow">Our approach</span><h2>Evidence over assertion.</h2>
+      <div class="section-right">
         <ol class="items">
-          <li><h3>Independent perspective</h3><p>No vendor ties, no implementation agenda. Our only interest is the quality of your decision.</p></li>
-          <li><h3>Technical depth, commercial understanding</h3><p>We connect what the technology does to what it means for value and risk.</p></li>
-          <li><h3>Grounded in execution</h3><p>Recommendations that account for the realities of teams, systems, and time.</p></li>
-          <li><h3>Tailored to context</h3><p>Every engagement is scoped to the decision at hand, not a template.</p></li>
+          {caps.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}
         </ol>
+        <div class="btns"><a class="btn ghost" href="/services/">All advisory services</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap section-two-col">
+      <div class="section-left">
+        <span class="eyebrow">About</span>
+        <h2>Who are we?</h2>
+      </div>
+      <div class="section-right">
+        <p>Veyamera Advisory brings together senior practitioners with deep expertise in technology, business, and investment. Our founders have led technology organizations, advised boards and investors, and shaped technology strategy for some of the world's most sophisticated companies.</p>
+        <p>We combine technical depth with business acumen, bringing clarity to decisions that require both engineering precision and commercial judgment.</p>
       </div>
     </div>
   </section>

@@ -1,0 +1,88 @@
+---
+interface Props {
+  items?: Array<{ label: string; fill?: boolean }>;
+}
+
+const defaultItems = [
+  { label: 'AI', fill: false },
+  { label: 'Strategy', fill: true },
+  { label: 'Process', fill: false },
+  { label: 'People', fill: true },
+  { label: 'Technology', fill: false },
+];
+
+const { items = defaultItems } = Astro.props;
+---
+
+<div class="hexagon-grid">
+  {items.map((item, i) => (
+    <div class={`hexagon-item ${item.fill ? 'filled' : ''}`} key={i}>
+      <svg viewBox="0 0 120 140" preserveAspectRatio="xMidYMid meet" class="hexagon-svg">
+        <polygon points="60,10 110,40 110,100 60,130 10,100 10,40" />
+      </svg>
+      <span class="hexagon-label">{item.label}</span>
+    </div>
+  ))}
+</div>
+
+<style>
+  .hexagon-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    padding: 3rem 0;
+  }
+
+  .hexagon-item {
+    position: relative;
+    width: 140px;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hexagon-svg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    fill: #ffffff;
+    stroke: #e5e5e5;
+    stroke-width: 2;
+  }
+
+  .hexagon-item.filled .hexagon-svg {
+    fill: var(--champagne-gold);
+    stroke: var(--champagne-gold);
+  }
+
+  .hexagon-label {
+    position: relative;
+    z-index: 1;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text-light);
+    text-align: center;
+  }
+
+  .hexagon-item.filled .hexagon-label {
+    color: #ffffff;
+  }
+
+  @media (max-width: 768px) {
+    .hexagon-grid {
+      gap: 1.5rem;
+    }
+
+    .hexagon-item {
+      width: 110px;
+      height: 125px;
+    }
+
+    .hexagon-label {
+      font-size: 0.9rem;
+    }
+  }
+</style>
