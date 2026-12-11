@@ -1,15 +1,23 @@
 ---
+import logoDark from '../images/logo/V-Eq-D.png';
+import logoLight from '../images/logo/V-Eq-L.png';
+
 const nav = [
-  ['/about/', 'About'],
-  ['/services/', 'Advisory Services'],
-  ['/who-we-serve/', 'Who We Serve'],
-  ['/insights/', 'Insights'],
+  ['/.', 'HOME'],
+  ['/about/', 'ABOUT'],
+  ['/services/', 'SERVICES'],
+  ['/who-we-serve/', 'OUR CLIENTS'],
+  ['/insights/', 'INSIGHTS'],
+  ['/contact/', 'CONTACT US'],
 ];
 const path = Astro.url.pathname;
 ---
 <header class="site">
   <div class="wrap bar">
-    <a href="/" class="brand"><span class="veyamera">Veyamera</span> <span class="advisory">Advisory</span></a>
+    <a href="/" class="brand">
+        <img src={logoDark.src} alt="dark" class="logo logo-dark" />
+        <span class="veyamera">Veyamera</span> <span class="advisory">Advisory</span>
+    </a>
     <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav">
       <span class="hamburger">
         <span></span>
@@ -17,20 +25,21 @@ const path = Astro.url.pathname;
         <span></span>
       </span>
     </button>
-    <nav aria-label="Primary" id="primary-nav" class="nav-menu">
+  </div>
+  <nav aria-label="Primary" id="primary-nav" class="nav-menu">
+    <div class="wrap">
       <ul>
         {nav.map(([href, label]) => (
           <li><a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a></li>
         ))}
-        <li><a href="/contact/" class="cta">Start a Conversation</a></li>
       </ul>
-    </nav>
-  </div>
+    </div>
+  </nav>
 </header>
 <style>
   header.site {
-    background: var(--midnight-indigo);
-    color: var(--pearl-ivory);
+    background: var(--smoky-pearl);
+    color: var(--text-medium);
     transition: background-color .4s ease;
   }
   /*
@@ -41,11 +50,23 @@ const path = Astro.url.pathname;
   }
   */
   .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 2rem; padding-top: 1.2rem; padding-bottom: 1.2rem; }
-  .brand { font-family: var(--sans); font-size: 3rem; text-decoration: none; letter-spacing: .02em; font-weight: 700; }
-  .brand .veyamera { color: var(--champagne-gold); }
-  .brand .advisory { color: var(--pearl-ivory); }
 
-  .menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: .5rem; color: var(--pearl-ivory); }
+  .brand { font-family: var(--sans); font-size: 3rem; text-decoration: none; letter-spacing: .02em; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+  .brand-text { display: flex; flex-direction: column; }
+  .brand .veyamera { color: var(--sovereign-petrol); }
+  .brand .advisory { color: var(--champagne-gold); }
+
+  .logos { display: flex; gap: 0.5rem; align-items: center; }
+  .logo { height: 72px; width: auto; }
+
+   @media (max-width: 768px) {
+    .brand { flex-direction: column; align-items: center; font-size: 1.5rem;  /* Smaller text */}
+    .brand .veyamera { display: block; }
+    .brand .advisory { display: block; }
+    .logo { height: 40px; }  /* Smaller logo */
+   }
+
+  .menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: .5rem; color: var(--sovereign-petrol); }
   .menu-toggle:focus-visible { outline: 3px solid var(--champagne-gold); outline-offset: 3px; }
   .hamburger { display: flex; flex-direction: column; gap: .35rem; width: 24px; height: 20px; justify-content: center; }
   .hamburger span { display: block; height: 2px; background: currentColor; transition: all .3s ease; }
@@ -54,8 +75,8 @@ const path = Astro.url.pathname;
   .menu-toggle[aria-expanded="true"] .hamburger span:nth-child(2) { opacity: 0; }
   .menu-toggle[aria-expanded="true"] .hamburger span:nth-child(3) { transform: rotate(-45deg) translate(7px, -7px); }
 
-  .nav-menu { width: 100%; order: 3; }
-  .nav-menu ul { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem 1.8rem; margin: 0; padding: 0; align-items: center; }
+  .nav-menu { background: var(--bg-dark); color: var(--text-dark); width: 100%; }
+  .nav-menu ul { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem 1.8rem; margin: 0; padding: 1rem 0; align-items: center; }
   .nav-menu a { text-decoration: none; font-size: .9rem; letter-spacing: .04em; padding: .6rem 0; display: block; min-height: 44px; display: flex; align-items: center; font-weight: 500; transition: color .2s ease; }
   .nav-menu a:hover, .nav-menu a[aria-current] { color: var(--champagne-gold); }
   .cta { border: 1px solid var(--champagne-gold); padding: .5rem 1rem; color: var(--champagne-gold); min-height: 44px; display: flex; align-items: center; font-weight: 600; transition: all .2s ease; }

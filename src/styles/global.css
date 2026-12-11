@@ -1,11 +1,18 @@
 :root {
   --white: #ffffff;
   --sovereign-petrol: #103D42;
-  --champagne-gold: #C5A66D;
-  --pearl-ivory: #F7F5EF;
-  --lunar-platinum: #C7CDD0;
-  --midnight-indigo: #171E30;
   --mystic-jade: #467B73;
+  --verdant-sage: #7BAE7F;
+  --champagne-gold: #C5A66D;
+  --lunar-platinum: #e8ecee;
+  --midnight-indigo: #171E30;
+  --smoky-pearl: #EAE7E1;
+  --pearl-ivory: #F7F6F5;
+  --warm-alabaster: #F9F8F5;
+
+
+
+  --graphite-charcaol: #2B3036;
   --veyamera: var(--sovereign-petrol);
 
   /* Primary colors */
@@ -15,8 +22,8 @@
   --color-metallic: var(--lunar-platinum);
 
   /* White section */
-  --bg-white: #ffffff;
-  --text-white: var(--sovereign-petrol);
+  --bg-white: var(--white);
+  --text-white: var(--midnight-indigo);
   --text-muted-white: rgba(23, 30, 48, 0.6);
 
   /* Light section */
@@ -25,8 +32,8 @@
   --text-muted-light: rgba(23, 30, 48, 0.6);
 
   /* Medium section */
-  --bg-medium: var(--mystic-jade);
-  --text-medium: var(--white);
+  --bg-medium: var(--lunar-platinum);
+  --text-medium: var(--midnight-indigo);
   --text-muted-medium: rgba(23, 30, 48, 0.6);
 
   /* Dark section */
@@ -35,7 +42,7 @@
   --text-muted-dark: rgba(247, 245, 239, 0.7);
 
   /* Deep dark (for deeper contrast) */
-  --bg-deep-dark: var(--midnight-indigo);
+  --bg-deep-dark: var(--graphite-charcaol);
   --text-deep-dark: var(--pearl-ivory);
 
   /* Buttons - will show both options */
@@ -49,6 +56,16 @@
   --max: 1180px;
   --mobile-breakpoint: 768px;
 }
+
+/* Sections */
+section { padding: clamp(2rem, 2vw, 4rem) 0; background: var(--bg-light); color: var(--text-light); border-bottom: 1px solid #f0f0f0; }
+section.white { background: var(--bg-white); color: var(--text-white); }
+section.light { background: var(--bg-light); color: var(--text-light); }
+section.medium { background: var(--bg-medium); color: var(--text-medium); }
+section.dark { background: var(--bg-dark); color: var(--text-dark); }
+section.deep { background: var(--bg-deep-dark); color: var(--text-deep-dark); }
+section:last-child { border-bottom: none; }
+
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; font-family: var(--sans); font-size: 1.0625rem; line-height: 1.8; color: var(--text-light); background: #ffffff; -webkit-font-smoothing: antialiased; }
@@ -61,14 +78,7 @@ a { color: inherit; text-underline-offset: .3em; }
 em { font-style: italic; }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 2rem; }
 @media (max-width: 768px) { .wrap { padding: 0 1.5rem; } }
-/* Sections */
-section { padding: clamp(2rem, 2vw, 4rem) 0; background: var(--bg-light); color: var(--text-light); border-bottom: 1px solid #f0f0f0; }
-section.white { background: var(--bg-white); color: var(--text-white); }
-section.light { background: var(--bg-light); color: var(--text-light); }
-section.medium { background: var(--bg-medium); color: var(--text-medium); }
-section.dark { background: var(--bg-dark); color: var(--text-dark); }
-section.deep { background: var(--bg-deep-dark); color: var(--text-deep-dark); }
-section:last-child { border-bottom: none; }
+
 .eyebrow { font-size: .8rem; letter-spacing: .25em; text-transform: uppercase; color: var(--mystic-jade); margin-bottom: 1.2rem; display: block; font-weight: 700; }
 .rule { width: 80px; height: 2px; background: var(--champagne-gold); border: 0; margin: 0 0 2.5rem; }
 .btn { display: inline-block; padding: 1.2rem 2rem; background: var(--champagne-gold); color: var(--text-light); text-decoration: none; font-weight: 700; font-size: 0.95rem; letter-spacing: .05em; border: 2px solid var(--champagne-gold); transition: all .25s ease; cursor: pointer; font-family: inherit; min-height: 48px; display: flex; align-items: center; border-radius: 2px; }
