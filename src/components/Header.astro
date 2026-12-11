@@ -29,13 +29,17 @@ const path = Astro.url.pathname;
 </header>
 <style>
   header.site {
-    background: var(--sovereign-petrol);
+    background: var(--midnight-indigo);
     color: var(--pearl-ivory);
     transition: background-color .4s ease;
   }
+  /*
   header.site:hover {
-    background: var(--midnight-indigo);
+    background-color: color-mix(in srgb, var(--midnight-indigo) 30%, gray);
+    background-color: oklch(65% 0.08 250); 
+    background-color: hsl(147, 36%, 74%); 
   }
+  */
   .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 2rem; padding-top: 1.2rem; padding-bottom: 1.2rem; }
   .brand { font-family: var(--sans); font-size: 3rem; text-decoration: none; letter-spacing: .02em; font-weight: 700; }
   .brand .veyamera { color: var(--champagne-gold); }

@@ -5,18 +5,26 @@ const services = [
     challenges: ['Is the technology what the seller says it is?', 'What will it cost to scale, secure, or fix?', 'Where is value hiding after the deal closes?'],
     scope: ['Architecture and scalability', 'Engineering capability and organizational maturity', 'Technical debt and operational risk', 'Cybersecurity and resilience', 'Product and technology roadmaps', 'AI capabilities and maturity', 'Technology investment requirements', 'Post-acquisition value creation'],
     outcomes: 'A clear, evidence-based view of risk, required investment, and opportunity, framed for the investment decision and the first 100 days.' },
-  { id: 'ai-strategy', name: 'AI Strategy & Advisory', icon: '⚡', intro: 'Helping organizations make informed, commercially grounded decisions about artificial intelligence.',
-    challenges: ['Where will AI create real value, and where will it not?', 'How do we govern risk without stalling progress?', 'Which vendors and approaches merit investment?'],
-    scope: ['Readiness and maturity assessments', 'Enterprise AI strategy', 'Opportunity identification and prioritization', 'Generative and agentic AI', 'Governance and risk management', 'AI operating models', 'Technology and vendor evaluation', 'AI-enabled business transformation'],
-    outcomes: 'A prioritized, defensible AI agenda tied to business outcomes, with governance and operating model to support it.' },
+  { id: 'ai-readiness', name: 'Agentic AI Readiness & Value Assessment', icon: '🧭', intro: 'Establishing where your organization stands on agentic AI and where it can realistically create value.',
+    challenges: ['Are our data, systems, and people ready for agentic AI?', 'Where will agents create measurable value, and where will they not?', 'What stands between pilots and production?'],
+    scope: ['Readiness and maturity assessment', 'Data, platform, and integration readiness', 'Agentic use-case identification and prioritization', 'Business case and value quantification', 'Risk, security, and control gaps', 'Talent and change readiness', 'Vendor and build-versus-buy evaluation'],
+    outcomes: 'A candid readiness baseline and a ranked set of agentic opportunities with quantified value, cost, and risk.' },
+  { id: 'ai-operating-model', name: 'AI-Enabled Operating Model Design', icon: '🏗️', intro: 'Redesigning how work, teams, and decisions are organized so AI delivers sustained business results.',
+    challenges: ['How should work be split between people and AI agents?', 'Who owns AI outcomes, risk, and spend?', 'How do we scale beyond isolated pilots?'],
+    scope: ['Target operating model and process redesign', 'Human-agent workflow design', 'Roles, skills, and organizational structure', 'AI governance, controls, and accountability', 'Platform and delivery model', 'Performance metrics and value tracking', 'Transition roadmap and change management'],
+    outcomes: 'A practical operating model, with defined roles, governance, and a phased transition plan, that embeds AI into how the business runs.' },
+  { id: 'ai-governance', name: 'AI Governance', icon: '🛡️', intro: 'Establishing the policies, controls, and accountability that let organizations adopt AI responsibly and at pace.',
+    challenges: ['How do we govern AI risk without stalling progress?', 'Who is accountable for AI decisions and outcomes?', 'Are we prepared for regulatory and board scrutiny?'],
+    scope: ['AI governance framework and policies', 'Risk classification and assessment', 'Regulatory alignment (EU AI Act, NIST AI RMF, ISO 42001)', 'Model, data, and vendor oversight', 'Roles, committees, and accountability', 'Monitoring, auditability, and assurance', 'Board and executive reporting'],
+    outcomes: 'A proportionate, workable governance framework that manages AI risk, satisfies regulators and boards, and keeps delivery moving.' },
   { id: 'technology-strategy', name: 'Technology Strategy & Transformation', icon: '🗺️', intro: 'Aligning technology investments and capabilities with strategic business objectives.',
     challenges: ['Does our technology agenda serve our strategy?', 'Which investments should come first?', 'Why is delivery slower than ambition?'],
     scope: ['Technology strategy and roadmaps', 'Digital transformation', 'Technology operating models', 'Architecture and platform modernization', 'Investment prioritization', 'Engineering and product effectiveness', 'Technology-enabled value creation'],
     outcomes: 'A coherent roadmap and operating model that links technology spend to measurable enterprise value.' },
-  { id: 'executive-advisory', name: 'Executive & Strategic Advisory', icon: '💼', intro: 'Independent perspectives for executives, investors, founders, and boards navigating complex technology and business decisions.',
-    challenges: ['I need a trusted second opinion.', 'The board needs to understand a technology risk or bet.', 'I want a sounding board outside the organization.'],
-    scope: ['Board and executive briefings', 'Independent review of major decisions', 'Founder and investor advisory', 'Ongoing strategic counsel'],
-    outcomes: 'Greater clarity, better-tested decisions, and confidence in the path chosen.' },
+  { id: 'fractional-cio-cto', name: 'Fractional CIO/CTO', icon: '🧠', intro: 'Senior technology leadership on a part-time basis for organizations that need executive judgment without a full-time hire.',
+    challenges: ['We need senior technology leadership but not a full-time executive.', 'Our technology strategy and delivery lack clear ownership.', 'We need a credible technology voice for the board, investors, or a transition.'],
+    scope: ['Technology leadership and strategy ownership', 'Architecture and engineering oversight', 'Budget, vendor, and contract management', 'Security and risk posture', 'Team assessment, hiring, and mentoring', 'Board and investor technology reporting', 'Interim leadership during transitions'],
+    outcomes: 'Accountable technology leadership, clearer priorities, and a stronger team and roadmap, at a fraction of the cost of a full-time executive.' },
 ];
 ---
 <Base title="Advisory Services" description="Technology due diligence, AI strategy, technology transformation, and executive advisory: independent counsel for high-stakes decisions.">
@@ -36,9 +44,10 @@ const services = [
     </div>
   </div></section>
 
-  <section><div class="wrap">
-    {services.map((s) => (
-      <article class="service" id={`${s.id}-details`}>
+  <section class="white">
+  <div class="wrap">
+    {services.map((s, index) => (
+      <article class={`service ${index % 2 === 0 ? 'even' : 'odd'}`} id={`${s.id}-details`}>
         <div><h2>{s.name}</h2>
         <p>{s.intro}</p>
         <dl><div><dt>Challenges addressed</dt><dd><ul class="bullets">{s.challenges.map((c) => <li>{c}</li>)}</ul></dd></div>
@@ -46,12 +55,8 @@ const services = [
         <div><dt>Expected outcomes</dt><dd>{s.outcomes}</dd></div></dl></div>
       </article>
     ))}
+  </div>
+  </section>
 
-    <div style="margin-top: 4rem; padding-top: 3rem; border-top: 1px solid #f0f0f0;">
-      <h2>How we create value</h2>
-      <p>By pairing independent, evidence-based analysis with an understanding of commercial and execution realities, we help clients avoid costly mistakes, find overlooked opportunity, and invest where it counts. Engagements are scoped to the client's context.</p>
-    </div>
-  </div></section>
-
-  <section><div class="wrap"><h2>Not sure which fits?</h2><p>Start with a confidential conversation.</p><div class="btns"><a class="btn" href="/contact/">Start a Conversation</a></div></div></section>
+  <section class="light"><div class="wrap"><h2>Not sure which fits?</h2><p>Start with a confidential conversation.</p><div class="btns"><a class="btn" href="/contact/">Start a Conversation</a></div></div></section>
 </Base>
