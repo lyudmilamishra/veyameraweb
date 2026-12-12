@@ -9,9 +9,6 @@
   --smoky-pearl: #EAE7E1;
   --pearl-ivory: #F7F6F5;
   --warm-alabaster: #F9F8F5;
-
-
-
   --graphite-charcaol: #2B3036;
   --veyamera: var(--sovereign-petrol);
 
@@ -106,11 +103,7 @@ em { font-style: italic; }
 @media (max-width: 1024px) { .geo { right: -120px; width: min(500px, 60vw); } }
 @media (max-width: 768px) { .geo { right: -150px; width: min(400px, 55vw); } }
 @media (max-width: 480px) { .geo { right: -180px; width: min(300px, 50vw); } }
-.hero { position: relative; overflow: hidden; padding: clamp(2rem, 5vw, 4rem) 0; background: #ffffff; color: var(--text-light); border-bottom: 1px solid #f0f0f0; }
-.hero .wrap { position: relative; }
-.hero h1 { max-width: 16ch; color: var(--text-light); font-size: clamp(2.2rem, 6vw, 4rem); }
-.hero h1 em { color: var(--champagne-gold); font-style: italic; }
-.hero p.lead { font-size: 1.15rem; max-width: 55ch; line-height: 1.8; color: rgba(23,30,48,0.8); }
+
 .service { padding: 1.8rem 2rem; border-top: 1px solid #f0f0f0; }
 .service.even { background: var(--bg-medium); color: var(--text-medium); }
 .service.odd { background: var(--bg-light); color: var(--text-light); }

@@ -1,13 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
+import Geometry from '../components/Geometry.astro';
+import Hexagons from '../components/Hexagons.astro';
 ---
 
 <Base
   title="About"
   description="The philosophy behind Veyamera Advisory: independence, analytical rigor, and practical outcomes at the intersection of technology, business, and capital."
 >
-  <section class="white">
-    <div class="wrap">
+  <section class="hero white">
+    <Geometry />
+    <div class="wrap reveal">
       <span class="eyebrow">About</span>
       <span class="veyamera">
         <h1>VEYAMERA</h1>
@@ -19,33 +22,34 @@ import Base from '../layouts/Base.astro';
       </p>
     </div>
   </section>
-  <section class=”medium”>
-    <div class=”wrap section-two-col”>
-      <div class=”section-left”>
-        <span class=”eyebrow”>Our Name</span>
-        <h2>What does<br/>Veyamera mean.</h2>
+
+  <section class="medium">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Our Name</span>
+        <h2>Why &ldquo;Veyamera&rdquo;</h2>
       </div>
-      <div class=”section-right”>
+      <div class="section-right">
         <p>
-          Our name, Veyamera, brings together ancient roots across cultures to
+          Our name, <strong class="accent-primary">Veyamera</strong>, brings together ancient roots across cultures to
           reflect how we think, build, and advise.
         </p>
         <p>
-          <strong class=”accent-primary”>Veya</strong> <em>(Sanskrit: वेय)</em>
+          <strong class="accent-primary">Veya</strong> <em>(Sanskrit: वेय)</em>
           is rooted in the verb <em>ve</em>—“to weave”—signifying that which is
           intentionally woven together, alongside connotations of strength and
           vitality. In older Spanish, veya also echoes <em>ver</em>—“to see” or
           “to observe.”
         </p>
         <p>
-          <strong class=”accent-primary”>Mera</strong> bridges two traditions:
+          <strong class="accent-primary">Mera</strong> bridges two traditions:
           from the Sanskrit <em>mīrā (मीरा)</em>, evoking the boundless depth
           and natural horizon of the ocean, and the Latin <em>merus</em>,
           meaning pure, genuine, and undiluted.
         </p>
         <p>
-          Together, <strong class=”accent-primary”>Veyamera</strong> represents
-          <strong class=”accent-secondary”>
+          Together, <strong class="accent-primary"><span class="quoted">Veyamera</span></strong> represents
+          <strong class="accent-secondary">
             clarity and foresight woven into execution
           </strong>
           —bringing vision and genuine integrity to complex challenges, and
@@ -60,54 +64,38 @@ import Base from '../layouts/Base.astro';
       <div>
         <span class="eyebrow">Founder & Principal Advisor</span>
         <h2>Lyudmila Mishra</h2>
-        <h3>Expertise</h3>
-        <p class="placeholder">
-            Applied Agentic AI 
-        </p>
-        <p class="placeholder">
-            Enterprise Transformation
-        </p>
-        <p class="placeholder">
-            Responsible AI & Governance
-        </p>
-        <p class="placeholder">
-            Technical Due Diligence & Value Creation
-        </p>
-        <p class="placeholder">
-            Enterprise Architecture & Service Modernization
-        </p>
-        <p class="placeholder">
-            Future-Ready Operating Model Design  
-         </p>
+        <!--<div class="section-right">
+          <p>
+              <strong></strong>
+              <ol class="items">
+                <li>
+                  Value-Driven Product Management
+                </li>
+                <li>
+                  Process Optimization and Workflow Redesign
+                </li>
+                <li>
+                  Clean Architecture
+                </li>
+                <li>
+                  Rapid Experimentation and Continuous Delivery
+                </li>
+                <li>
+                  Culture + Talent + Operating Model Design
+                </li>
+                <li>
+                  Governance, Risk, and Security-First Approach
+                </li>
+              </ol>
+            </p>
+        </div>-->
       </div>
       <div>
+       <p>Veyamera Advisory was founded by Lyudmila Mishra. Over the last <strong>26 years</strong>, she has led technology organizations, advised startups and investors, 
+        and shaped technology strategy for some of the world's most complex industries and institutions such as Wells Fargo, Bank of America, Flagstar, Ally and The Hartford. </p>
         <p>
-          <strong>Lyudmila</strong> has spent over 26 years in a wide variety of engineering
-          roles as a hands on builder, architect, and transformation agent. Over the last 10 years 
-          she has led outcome-based digital transformation efforts inside Fortune 500 financial
-          institutions—Wells Fargo, Bank of America, Flagstar, Ally—where she
-          learned to create value using a <b>pragmatic 6 pillar approach </b>-
-          <ol class="items">
-            <li>
-              Value-Driven Product Management
-            </li>
-            <li>
-              Process Optimization and Workflow Redesign
-            </li>
-            <li>
-              Clean Architecture
-            </li>
-            <li>
-              Rapid Experimentation and Continuous Delivery
-            </li>
-            <li>
-              Culture + Talent + Operating Model Design
-            </li>
-            <li>
-              Governance, Risk, and Security-First Approach
-            </li>
-          </ol>
-        </p>
+          In  the early part of her career, she has worked in three different startups as a hands-on engineer or engineering leader. 
+          All three had successful exits and were acquired by large enterprises such as Johnson and Johnson and OpenText with a valuation of over $100M. </p>
         <p>
           She's led enterprise transformations that reduced costs by $25M annually, grew loan
           balances by $1.6B, and cut release incidents by 80%. She's architected
@@ -144,3 +132,8 @@ import Base from '../layouts/Base.astro';
     </div>
   </section>
 </Base>
+
+<style>
+  .quoted::before { content: '"'; color: var(--champagne-gold); font-weight: 700; margin-right: 0.1em; }
+  .quoted::after { content: '"'; color: var(--champagne-gold); font-weight: 700; margin-left: 0.1em; }
+</style>

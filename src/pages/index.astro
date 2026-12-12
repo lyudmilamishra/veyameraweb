@@ -1,41 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
-import Geometry from '../components/Geometry.astro';
+import HeroSection from '../components/HeroSection.astro';
 import Hexagons from '../components/Hexagons.astro';
 import { getCollection } from 'astro:content';
 const posts = (await getCollection('insights', (p) => !p.data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
 const caps = [
   ['Technology Due Diligence', 'Independent assessments that inform investment, acquisition, and strategic decisions.'],
-  ['AI Strategy & Advisory', 'Commercially grounded decisions about where, when, and how to deploy AI.'],
+  ['Agentic AI Readiness & Value Assessment', 'Commercially grounded decisions about where, when, and how to deploy AI.'],
+  ['Applied AI Program Development', 'Commercially grounded decisions about where, when, and how to deploy AI.'],
+  ['Responsible AI & Governance', 'Establishing the policies, controls, observability and accountability that enables responsible AI.'],
   ['Technology Strategy & Transformation', 'Aligning technology investment and capability with business objectives.'],
-  ['Executive & Strategic Advisory', 'Independent counsel for executives, investors, founders, and boards.'],
+  ['Fractional CIO/CTO', 'Independent technology leader and partner for executives, investors, founders, and boards.'],
 ];
 ---
 <Base title="Veyamera Advisory | Independent Technology, AI & Strategic Advisory" description="Independent technology, AI, and strategic advisory for investors and business leaders navigating consequential decisions.">
-  <section class="hero">
-    <Geometry />
-    <div class="wrap reveal">
-      <h1>Vision woven into value!</h1>
-      <p class="lead">Running clarity to complexity, depth to decisions, and deliberate precision to transformation</p>
-      <p class="lead-sub">Information Technology advisory solutions</p>
-      <div class="btns"><a class="btn" href="/contact/">Start a Conversation</a></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap section-two-col">
-      <div class="section-left">
-        <span class="eyebrow">Our name</span>
-        <h2>What does Veyamera mean?</h2>
-      </div>
-      <div class="section-right">
-        <p>Technology now shapes the value of businesses and the outcomes of investments. Yet the decisions are rarely straightforward: the evidence is incomplete, the claims are persuasive, and the stakes are high.</p>
-        <p>Veyamera Advisory provides an independent perspective that combines technical depth with commercial understanding, so that decision-makers can evaluate risk and opportunity and convert capability into sustainable enterprise value.</p>
-        <p>Running clarity to complexity, depth to decisions, and deliberate precision to transformation</p>
-      </div>
-    </div>
-  </section>
+  <HeroSection bgOpacity={0.28} />
 
   <section class="light">
     <div class="wrap">
