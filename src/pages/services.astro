@@ -28,8 +28,13 @@ const services = [
 ];
 ---
 <Base title="Advisory Services" description="Technology due diligence, AI strategy, technology transformation, and executive advisory: independent counsel for high-stakes decisions.">
-  <section class="dark"><div class="wrap"><span class="eyebrow">Advisory services</span><h1>Counsel for consequential decisions.</h1>
-    <p class="lead">Four disciplines, each designed to create value by improving the quality of a decision: what is known, what is risked, and what to do next.</p></div></section>
+  <section class="hero white">
+    <div class="wrap reveal">
+      <span class="eyebrow">Services</span>
+      <h1>Counsel for consequential decisions.</h1>
+      <p class="lead">Six services, each designed to create value independantly or combine them to improving the quality of a decision: what is known, what is risked, and what to do next.</p>
+    </div>
+  </section>
 
   <section><div class="wrap">
     <div class="card-grid">
@@ -44,7 +49,7 @@ const services = [
     </div>
   </div></section>
 
-  <section class="white">
+  <section class="medium">
   <div class="wrap">
     {services.map((s, index) => (
       <article class={`service ${index % 2 === 0 ? 'even' : 'odd'}`} id={`${s.id}-details`}>

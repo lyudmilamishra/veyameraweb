@@ -8,7 +8,12 @@ const groups = [
 ];
 ---
 <Base title="Who We Serve" description="Veyamera Advisory serves investors, corporate leaders, boards, technology businesses, and organizations in transformation.">
-  <section class="dark"><div class="wrap"><span class="eyebrow">Who we serve</span><h1>Advisory for those who carry the decision.</h1></div></section>
+  <section class="hero white">
+    <div class="wrap reveal">
+      <span class="eyebrow">Who we serve</span>
+      <h1>Advisory for those who carry the decision.</h1>
+    </div>
+  </section>
   <section><div class="wrap"><ol class="items">
     {groups.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}
   </ol>

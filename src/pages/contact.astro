@@ -4,8 +4,13 @@ import Base from '../layouts/Base.astro';
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
 ---
 <Base title="Contact" description="Request a confidential introductory conversation with Veyamera Advisory.">
-  <section class="dark"><div class="wrap"><span class="eyebrow">Contact</span><h1>A confidential first conversation.</h1>
-    <p>Tell us briefly about the decision you are facing. Introductions are confidential and carry no obligation.</p></div></section>
+  <section class="white">
+    <div class="wrap reveal">
+      <span class="eyebrow">Contact</span>
+      <h1>A confidential first conversation.</h1>
+      <p>Tell us briefly about the decision you are facing. Introductions are confidential and carry no obligation.</p>
+    </div>
+  </section>
   <section><div class="wrap">
     <form method="post" action={endpoint || undefined}>
       <div class="hp" aria-hidden="true"><label>Leave blank<input name="website" tabindex="-1" autocomplete="off" /></label></div>

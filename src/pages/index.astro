@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import HeroSection from '../components/HeroSection.astro';
-import Hexagons from '../components/Hexagons.astro';
 import { getCollection } from 'astro:content';
+const clients = ['Private equity & investors', 'Boards & executive leadership', 'Founders & growth-stage companies'];
 const posts = (await getCollection('insights', (p) => !p.data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
 const caps = [
@@ -13,59 +13,52 @@ const caps = [
   ['Technology Strategy & Transformation', 'Aligning technology investment and capability with business objectives.'],
   ['Fractional CIO/CTO', 'Independent technology leader and partner for executives, investors, founders, and boards.'],
 ];
+
+const services = [
+  { number: '01', title: 'Technology Due Diligence', description: 'Understand technology risk, scalability, technical debt and value creation potential before making critical investment decisions.' },
+  { number: '02', title: 'AI & Emerging Technology', description: 'Separate opportunity from hype. Assess AI readiness, identify meaningful use cases and translate innovation into business value.' },
+  { number: '03', title: 'Strategic Technology Advisory', description: 'Align technology investments, architecture and execution with your business objectives and long-term ambitions.' },
+];
 ---
 <Base title="Veyamera Advisory | Independent Technology, AI & Strategic Advisory" description="Independent technology, AI, and strategic advisory for investors and business leaders navigating consequential decisions.">
   <HeroSection bgOpacity={0.28} />
-
-  <section class="light">
-    <div class="wrap">
-      <Hexagons />
+  <section class="clients" aria-label="Who we advise">
+    <div class="wrap clients-grid">
+      <p class="eyebrow">Who we advise</p>
+      {clients.map(client => <p>{client}</p>)}
     </div>
   </section>
-
-  <section>
-    <div class="wrap section-two-col">
-      <div class="section-left">
-        <span class="eyebrow">Services</span>
-        <h2>Four disciplines.</h2>
+  <section class="section approach medium" id="approach">
+    <div class="wrap split">
+        <div>
+          <p class="eyebrow">The Veyamera approach</p>
+          <h2>Independent thinking.<br/>Informed perspective.<br/><em>Meaningful impact.</em></h2>
+        </div>
+        <div class="principles">
+          <p>We bridge the gap between technical complexity and strategic business decisions, bringing clarity to what matters, why it matters and what to do next.</p>
+          <dl>
+            <dt>Independent judgment</dt>
+            <dd>Objective analysis grounded in your interests.</dd>
+            <dt>Technical depth</dt>
+            <dd>Rigorous assessment beyond surface-level observations.</dd>
+            <dt>Business relevance</dt>
+            <dd>Actionable insight connected to risk, growth and value.</dd>
+          </dl>
+        </div>
       </div>
-      <div class="section-right">
-        <ol class="items">
-          {caps.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}
-        </ol>
-        <div class="btns"><a class="btn ghost" href="/services/">All advisory services</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap section-two-col">
-      <div class="section-left">
-        <span class="eyebrow">About</span>
-        <h2>Who are we?</h2>
-      </div>
-      <div class="section-right">
-        <p>Veyamera Advisory brings together senior practitioners with deep expertise in technology, business, and investment. Our founders have led technology organizations, advised boards and investors, and shaped technology strategy for some of the world's most sophisticated companies.</p>
-        <p>We combine technical depth with business acumen, bringing clarity to decisions that require both engineering precision and commercial judgment.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <span class="eyebrow">Featured insights</span><h2>Perspectives</h2>
-      {posts.length ? posts.map((p) => (
-        <a class="post" href={`/insights/${p.id}/`}><small>{p.data.category}</small><h3>{p.data.title}</h3><p>{p.data.description}</p></a>
-      )) : <p>Insights will appear here once published.</p>}
-      <div class="btns"><a class="btn ghost" href="/insights/">All insights</a></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2>Begin with a confidential conversation.</h2>
-      <p>An introductory discussion carries no obligation and is held in strict confidence.</p>
-      <div class="btns"><a class="btn" href="/contact/">Start a Conversation</a></div>
-    </div>
   </section>
 </Base>
+
+<style>
+.clients { border-bottom:1px solid lightgray; } 
+.clients-grid { display:grid; grid-template-columns:3fr 3fr 3fr 3fr; align-items:center;} 
+.clients .eyebrow { margin:0; } 
+.clients-grid p:not(.eyebrow) { max-width: 15ch; }
+
+.approach h1 { color: var(--text-dark); font-size: clamp(1.2rem, 4vw, 3rem); }
+.approach h2 em { color: var(--champagne-gold); font-style: italic; }
+
+.split { display:grid; grid-template-columns:1fr 1fr; gap:80px; } 
+.principles { } dl { margin:28px 0 0; } dt { color:var(--champagne-gold); font-weight:600; font-size:14px; padding-top:16px; border-top:1px solid lightgray; } dd { margin:4px 0 16px; font-size:14px; } 
+.about p+p { margin-top:18px; } .text-link { display:inline-block; margin-top:24px; font-size:14px; font-weight:600; border-bottom:1px solid var(--muted-gold); }
+</style>
