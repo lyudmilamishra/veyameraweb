@@ -54,7 +54,7 @@ Theme color is `#103D42`.
 
 ## Development Notes
 
-- **Site domain**: Configured in `astro.config.mjs` as `https://www.veyamera.com` (TODO: verify for production).
+- **Site domain**: Configured in `astro.config.mjs` as `https://www.veyamera.com`.
 - **Sitemap**: Auto-generated via `@astrojs/sitemap` integration.
 - **Markdown frontmatter**: All insight posts require the schema fields above. The `draft` flag is the publish control.
 - **Framework**: ES modules only (`"type": "module"` in package.json). Use modern JavaScript syntax.
