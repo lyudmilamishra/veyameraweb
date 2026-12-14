@@ -1,7 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-// Set PUBLIC_FORM_ENDPOINT (e.g. Formspree/Netlify/serverless URL) in .env
-const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
 ---
 <Base title="Contact" description="Request a confidential introductory conversation with Veyamera Advisory.">
   <section class="white">
@@ -12,7 +10,7 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
     </div>
   </section>
   <section><div class="wrap">
-    <form method="post" action={endpoint || undefined}>
+    <form id="contact-form" method="post" action="/api/contact.php">
       <div class="hp" aria-hidden="true"><label>Leave blank<input name="website" tabindex="-1" autocomplete="off" /></label></div>
       <div><label for="name">Name</label><input id="name" name="name" required autocomplete="name" /></div>
       <div><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email" /></div>
@@ -21,8 +19,47 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
         <select id="interest" name="interest"><option>Technology Due Diligence</option><option>AI Strategy &amp; Advisory</option><option>Technology Strategy &amp; Transformation</option><option>Executive &amp; Strategic Advisory</option><option>Not sure yet</option></select></div>
       <div><label for="msg">How can we help?</label><textarea id="msg" name="message" rows="5" required></textarea></div>
       <p style="font-size:.9rem">Your details are used only to respond to your enquiry. See our <a href="/privacy/">privacy notice</a>.</p>
-      <div><button class="btn" type="submit">Send Enquiry</button></div>
+      <div><button class="btn" type="submit" id="submit-btn">Send Enquiry</button></div>
+      <div id="form-status"></div>
     </form>
-    {!endpoint && <p class="placeholder" style="margin-top:2rem"><strong>Setup required:</strong> set <code>PUBLIC_FORM_ENDPOINT</code> to a form backend, and add a verified contact email.</p>}
   </div></section>
 </Base>
+
+<script>
+  const form = document.getElementById('contact-form');
+  const statusDiv = document.getElementById('form-status');
+  const submitBtn = document.getElementById('submit-btn');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    submitBtn.disabled = true;
+    statusDiv.innerHTML = '<p style="color: var(--champagne-gold);">Sending...</p>';
+
+    const formData = new FormData(form);
+
+    try {
+      const response = await fetch('/api/contact.php', {
+        method: 'POST',
+        body: formData,
+      });
+
+      const result = await response.json();
+
+      if (response.ok) {
+        statusDiv.innerHTML = '<p style="color: var(--champagne-gold); font-weight: 600;">✓ Thank you! We\'ll be in touch shortly.</p>';
+        form.reset();
+        setTimeout(() => {
+          statusDiv.innerHTML = '';
+        }, 5000);
+      } else {
+        statusDiv.innerHTML = `<p style="color: #e74c3c;">Error: ${result.error || 'Failed to send'}</p>`;
+      }
+    } catch (error) {
+      statusDiv.innerHTML = '<p style="color: #e74c3c;">Error: Unable to send. Please try again.</p>';
+      console.error('Form submission error:', error);
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+</script>
