@@ -4,3 +4,4 @@ dist
 .env
 check-sftp.js
 test-sftp.js
+.htaccess
