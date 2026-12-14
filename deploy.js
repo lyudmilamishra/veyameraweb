@@ -1,9 +1,13 @@
 #!/usr/bin/env node
 
-const Client = require('ssh2').Client;
-const fs = require('fs');
-const path = require('path');
-const { exec } = require('child_process');
+import { Client } from 'ssh2';
+import fs from 'fs';
+import path from 'path';
+import { exec } from 'child_process';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 // Configuration - Update with your IONOS credentials
 const config = {
