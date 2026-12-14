@@ -18,7 +18,7 @@ const config = {
   port: process.env.SFTP_PORT || 22,
   username: process.env.SFTP_USER || 'your-username',
   password: process.env.SFTP_PASS || 'your-password',
-  remotePath: '/httpdocs', // IONOS web root
+  remotePath: '/public', // IONOS web root
   localPath: './dist',
 };
 
