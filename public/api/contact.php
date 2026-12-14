@@ -13,26 +13,23 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-// Load environment variables
-$env_file = realpath(__DIR__ . '/../../.env');
-if (file_exists($env_file)) {
-    $env = parse_ini_file($env_file);
-} else {
-    http_response_code(500);
-    echo json_encode(['error' => 'Configuration not found']);
-    exit;
-}
+// Load environment variables from IONOS
+// Get database configuration from environment variables set in IONOS control panel
+$db_host = getenv('DB_HOST') ?: $_SERVER['DB_HOST'] ?? null;
+$db_port = getenv('DB_PORT') ?: $_SERVER['DB_PORT'] ?? 3306;
+$db_user = getenv('DB_USER') ?: $_SERVER['DB_USER'] ?? null;
+$db_pass = getenv('DB_PASSWORD') ?: $_SERVER['DB_PASSWORD'] ?? null;
+$db_name = getenv('DB_NAME') ?: $_SERVER['DB_NAME'] ?? null;
+$notify_email = getenv('CONTACT_NOTIFY_EMAIL') ?: $_SERVER['CONTACT_NOTIFY_EMAIL'] ?? null;
 
-// Database configuration
-$db_host = $env['DB_HOST'] ?? null;
-$db_user = $env['DB_USER'] ?? null;
-$db_pass = $env['DB_PASSWORD'] ?? null;
-$db_name = $env['DB_NAME'] ?? null;
-$notify_email = $env['CONTACT_NOTIFY_EMAIL'] ?? null;
-
+// Validate configuration
 if (!$db_host || !$db_user || !$db_name) {
+    error_log('Contact form error: Missing database configuration. Set DB_HOST, DB_USER, DB_NAME in IONOS environment variables.');
     http_response_code(500);
-    echo json_encode(['error' => 'Database not configured']);
+    echo json_encode([
+        'error' => 'Configuration error',
+        'message' => 'Database credentials not set. Please check IONOS environment variables.'
+    ]);
     exit;
 }
 
