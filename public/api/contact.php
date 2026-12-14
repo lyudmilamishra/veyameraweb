@@ -1,10 +1,19 @@
 <?php
 // api/contact.php - Handles contact form submissions
-// Save to src/api/contact.php (will be deployed to /public/api/contact.php)
+// Get database configuration from environment variables set in IONOS control panel
+
+// Enable error logging for debugging
+error_reporting(E_ALL);
+ini_set('display_errors', 0); // Don't display errors to users
+ini_set('log_errors', 1);
+ini_set('error_log', __DIR__ . '/contact-errors.log');
 
 header('Content-Type: application/json');
 header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: POST');
+
+// Debug mode - set to false in production
+$debug_mode = isset($_GET['debug']) && $_GET['debug'] === 'true';
 
 // Only allow POST requests
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -140,8 +149,17 @@ try {
     ]);
 
 } catch (Exception $e) {
-    error_log('Contact form error: ' . $e->getMessage());
+    $error_msg = $e->getMessage();
+    error_log('Contact form error: ' . $error_msg);
     http_response_code(500);
-    echo json_encode(['error' => 'An error occurred. Please try again later.']);
+
+    $response = ['error' => 'An error occurred. Please try again later.'];
+
+    // Include detailed error info in debug mode
+    if ($debug_mode) {
+        $response['debug'] = $error_msg;
+    }
+
+    echo json_encode($response);
 }
 ?>
