@@ -19,14 +19,16 @@ const path = Astro.url.pathname;
       <span class="veyamera">VEYAMERA</span>
       <span class="advisory">ADVISORY</span>
     </a>
-    <!--<button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav"  hidden>Menu <span aria-hidden="true">☰</span></button>-->
     <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav">
+      <span aria-hidden="true">☰</span>
+    </button>
+    <!--<button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav">
       <span class="hamburger">
         <span></span>
         <span></span>
         <span></span>
       </span>
-    </button>
+    </button>-->
   </div>
   <nav aria-label="Primary" id="primary-nav" class="nav-menu">
     <div class="wrap">
@@ -64,9 +66,9 @@ const path = Astro.url.pathname;
   .brand .advisory { font-family:var(--sans); font-size:15px; letter-spacing:.55em; margin-top:9px; color: var(--champagne-gold);}
 
    @media (max-width: 768px) {
-    .brand { flex-direction: column; align-items: center; font-size: 1.5rem;  /* Smaller text */}
-    .brand .veyamera { display: block; }
-    .brand .advisory { display: block; }
+    .brand { flex-direction: column; align-items: center; }
+    .brand .veyamera { font-size: 22px; }
+    .brand .advisory { font-size: 8px; }
     .logo { height: 40px; }  /* Smaller logo */
    }
 
@@ -88,7 +90,7 @@ const path = Astro.url.pathname;
   header.site:hover .cta:hover { color: var(--midnight-indigo) !important; }
 
   @media (max-width: 767px) {
-    .menu-toggle { display: flex; order: 2; }
+    .menu-toggle { display: flex; order: 2; margin-left: auto; }
     .nav-menu { max-height: 0; overflow: hidden; transition: max-height .3s ease; }
     .nav-menu.open { max-height: 500px; }
     .nav-menu ul { flex-direction: column; gap: 0; width: 100%; }
