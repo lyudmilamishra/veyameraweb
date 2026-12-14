@@ -71,3 +71,55 @@ Theme color is `#103D42`.
 | `/insights` | `src/pages/insights/index.astro` | Insights feed |
 | `/insights/[slug]` | `src/pages/insights/[...slug].astro` | Individual insight article |
 | `/privacy` | `src/pages/privacy.astro` | Privacy policy |
+
+## Deployment to Production (IONOS)
+
+### Setup (One-time)
+
+1. Copy `.env.example` to `.env` and add IONOS SFTP credentials:
+   ```bash
+   cp .env.example .env
+   ```
+   
+2. Find your IONOS credentials in Control Panel → Hosting → Your hosting → SFTP
+
+### Release & Deploy Workflow
+
+**Use this for all production deployments:**
+
+```bash
+npm run release
+```
+
+This interactive command will:
+1. Verify no uncommitted changes exist
+2. Show current version and suggest next version (patch/minor/major)
+3. Create a git tag with your release description
+4. Push tag to GitHub
+5. Build and deploy to IONOS via SFTP
+
+**Example flow:**
+```
+Current version: v1.0.2
+Select version bump: [1] Patch: v1.0.3
+Release description: Header layout improvements and mobile fixes
+→ Creates tag v1.0.3
+→ Pushes to GitHub
+→ Builds and deploys to IONOS
+```
+
+### Manual Deployment (without tagging)
+
+If you need to deploy without creating a tag:
+
+```bash
+npm run deploy
+```
+
+### Versioning Strategy
+
+- **Patch** (`v1.0.3`): Bug fixes, small improvements
+- **Minor** (`v1.1.0`): New features, non-breaking changes
+- **Major** (`v2.0.0`): Breaking changes, major redesigns
+
+Each git tag corresponds to exactly one production deployment.
