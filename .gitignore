@@ -2,3 +2,5 @@ node_modules
 dist
 .astro
 .env
+check-sftp.js
+test-sftp.js
