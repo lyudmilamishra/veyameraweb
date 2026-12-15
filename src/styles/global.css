@@ -108,6 +108,7 @@ em { font-style: italic; }
 .service.even { background: var(--bg-white); color: var(--text-white); }
 .service.odd { background: var(--bg-light); color: var(--text-light); }
 article { padding: 2rem; }
+article.prose { margin-top: -1.5rem; }
 @media (min-width: 768px) { .service { padding: 2.5rem 2.5rem; } article { padding: 3rem; } }
 .service h2 { font-size: 1.5rem; margin-top: 0; margin-bottom: 0.8rem; }
 .service dl { display: grid; gap: 2rem; margin: 1.5rem 0 0; }
@@ -140,7 +141,22 @@ label { font-size: .85rem; font-weight: 700; letter-spacing: .04em; display: blo
 input, select, textarea { width: 100%; font: inherit; padding: .95rem 1rem; border: 1px solid #e5e5e5; background: #ffffff; color: var(--text-light); border-radius: 2px; transition: border-color .2s; }
 input:focus, select:focus, textarea:focus { outline: none; border-color: var(--champagne-gold); box-shadow: 0 0 0 3px rgba(197,166,109,0.1); }
 .hp { position: absolute; left: -9999px; }
-.prose { max-width: 70ch; } .prose h2 { font-size: 2rem; margin-top: 2em; }
+.prose { max-width: 100ch; }
+.prose h2 { font-size: 2rem; margin-top: 1.4em; margin-bottom: 0.8em; }
+.prose h2:first-child { margin-top: 0; }
+.prose h3 { margin-top: 1.4em; margin-bottom: 0.8em; }
+.prose p { margin-bottom: 1.8em; line-height: 2; max-width: 100%; }
+.prose p + p { margin-top: 0; }
+.prose strong { font-weight: 700; color: var(--color-primary); }
+.prose em { font-style: italic; color: var(--color-accent-secondary); }
+.prose blockquote { border-left: 4px solid var(--color-accent); padding-left: 1.5rem; padding-top: 0.5rem; padding-bottom: 0.5rem; margin: 2rem 0; color: var(--color-primary); font-style: italic; font-size: 1.1rem; line-height: 1.8; background: rgba(197, 166, 109, 0.05); padding-right: 1.5rem; }
+.prose blockquote p { margin-bottom: 0.5em; }
+.prose blockquote p:last-child { margin-bottom: 0; }
+.prose ul, .prose ol { padding-left: 2rem; margin-bottom: 1.8em; }
+.prose li { margin-bottom: 0.8em; line-height: 1.8; }
+.prose li p { margin-bottom: 0.4em; }
+.prose ul li::marker { color: var(--color-accent); font-weight: 600; }
+.prose ol li::marker { color: var(--color-primary); font-weight: 700; }
 .section-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: flex-start; }
 .section-left { }
 .section-right { }

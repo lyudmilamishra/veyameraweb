@@ -1,8 +1,9 @@
 ---
 import { Image } from 'astro:assets';
-import heroWave from '../assets/hero-wave.webp';
+import defaultHeroImg from '../assets/hero-wave.webp';
 
 interface Props {
+  image?: ImageMetadata;
   title?: string;
   subtitle?: string;
   tagline?: string;
@@ -10,6 +11,7 @@ interface Props {
 }
 
 const {
+  image = defaultHeroImg,
   title = "Independent Technology & Applied AI Advisory",
   subtitle = "Expert technology insight for investors, executives and organizations navigating critical decisions and transformation",
   tagline = "Vision woven into Value!",
@@ -20,7 +22,7 @@ const {
   <!-- Background Wave Layer (Auto-optimized to WebP by Astro) -->
   <div class="hero-bg-wrapper" aria-hidden="true">
     <Image
-      src={heroWave}
+      src={image}
       alt=""
       widths={[768, 1280, 1920]}
       sizes="100vw"

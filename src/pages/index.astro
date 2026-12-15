@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import heroImg from '../assets/hero-wave.webp';
 import HeroSection from '../components/HeroSection.astro';
 import { getCollection } from 'astro:content';
 const clients = ['Private equity & investors', 'Boards & executive leadership', 'Founders & growth-stage companies'];
@@ -21,7 +22,7 @@ const services = [
 ];
 ---
 <Base title="Veyamera Advisory | Independent Technology, AI & Strategic Advisory" description="Independent technology, AI, and strategic advisory for investors and business leaders navigating consequential decisions.">
-  <HeroSection bgOpacity={0.28} />
+  <HeroSection image={heroImg} bgOpacity={0.28} />
   <section class="clients" aria-label="Who we advise">
     <div class="wrap clients-grid">
       <p class="eyebrow">Who we advise</p>
